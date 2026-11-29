@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Classifier</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Password Strength Classifier</h1>
+      <p class="subtitle">A machine learning model (Decision Tree) trained on 669,274 passwords predicts the strength as you type.</p>
+    </header>
+
+    <label for="password" class="field-label">Enter a password</label>
+    <div class="input-row">
+      <input id="password" type="password" autocomplete="off" spellcheck="false" maxlength="256"
+             placeholder="Type a password to test">
+      <button id="toggle" type="button" aria-label="Show password">Show</button>
+    </div>
+
+    <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+
+    <section id="result" class="result idle" aria-live="polite">
+      <span class="result-label">Prediction</span>
+      <span id="label" class="badge">-</span>
+      <span id="confidence" class="confidence"></span>
+    </section>
+    <p id="error" class="error" role="alert"></p>
+
+    <h2>Character analysis</h2>
+    <div class="tiles">
+      <div class="tile"><span class="num" id="c-lowercase">0</span><span class="name">Lowercase<br><small>a-z</small></span></div>
+      <div class="tile"><span class="num" id="c-uppercase">0</span><span class="name">Uppercase<br><small>A-Z</small></span></div>
+      <div class="tile"><span class="num" id="c-numerical">0</span><span class="name">Numerical<br><small>0-9</small></span></div>
+      <div class="tile"><span class="num" id="c-special">0</span><span class="name">Special<br><small>! @ # ...</small></span></div>
+      <div class="tile"><span class="num" id="c-length">0</span><span class="name">Length<br><small>total</small></span></div>
+    </div>
+
+    <h2>Model probabilities</h2>
+    <div class="probs">
+      <div class="prob"><span>Weak</span><div class="bar"><div id="p-weak" class="weak"></div></div><span id="pv-weak">0%</span></div>
+      <div class="prob"><span>Medium</span><div class="bar"><div id="p-medium" class="medium"></div></div><span id="pv-medium">0%</span></div>
+      <div class="prob"><span>Strong</span><div class="bar"><div id="p-strong" class="strong"></div></div><span id="pv-strong">0%</span></div>
+    </div>
+
+    <footer>
+      Frontend: HTML/CSS/JavaScript &middot; Backend: Python Flask &middot; Model: scikit-learn.
+      Passwords are sent only to this server for prediction and are never stored.
+    </footer>
+  </main>
+  <script src="static/script.js"></script>
+</body>
+</html>
